@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Havells — Product Design Style Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E3001B;
+    --red-dark: #A80013;
+    --red-light: #FF3344;
+    --black: #0E0E0E;
+    --charcoal: #1C1C1E;
+    --grey-dark: #3A3A3C;
+    --grey-mid: #636366;
+    --grey-light: #AEAEB2;
+    --grey-surface: #F2F2F7;
+    --white: #FFFFFF;
+    --warm-white: #FAFAF8;
+    --accent-gold: #C9A84C;
+    --accent-green: #2E7D32;
+    --accent-blue: #1565C0;
+    
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 40px;
+    --spacing-2xl: 64px;
+    --spacing-3xl: 96px;
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-pill: 100px;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.14);
+    --shadow-red: 0 8px 32px rgba(227,0,27,0.22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--black);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  /* ─── LAYOUT ─── */
+  .guide-wrap { display: flex; min-height: 100vh; }
+
+  /* ─── SIDEBAR ─── */
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--black);
+    padding: 40px 0 40px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-logo {
+    padding: 0 28px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sidebar-logo .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sidebar-logo .red-bar {
+    width: 4px;
+    height: 36px;
+    background: var(--red);
+    border-radius: 2px;
+  }
+  .sidebar-logo .brand-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .sidebar-logo .sub {
+    font-size: 10px;
+    color: var(--grey-mid);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    font-weight: 500;
+  }
+
+  .sidebar-nav {
+    padding: 24px 0;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    padding: 16px 28px 6px;
+    font-weight: 600;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 28px;
+    color: var(--grey-light);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    border-left: 2px solid transparent;
+  }
+  .nav-item:hover, .nav-item.active {
+    color: var(--white);
+    background: rgba(255,255,255,0.04);
+    border-left-color: var(--red);
+  }
+  .nav-item .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.4;
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer {
+    padding: 20px 28px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px;
+    color: var(--grey-mid);
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  .main-content {
+    flex: 1;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--black);
+    padding: 80px 72px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(227,0,27,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: 'HAVELLS';
+    position: absolute;
+    bottom: -20px;
+    right: 40px;
+    font-family: 'Playfair Display', serif;
+    font-size: 160px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    letter-spacing: -4px;
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+    max-width: 560px;
+  }
+  .hero p {
+    color: var(--grey-light);
+    font-size: 16px;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  .hero-meta-item label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--grey-mid);
+    margin-bottom: 4px;
+  }
+  .hero-meta-item span {
+    font-size: 13px;
+    color: var(--grey-light);
+    font-weight: 500;
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    padding: 72px 72px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.2;
+  }
+  .section-note {
+    font-size: 12px;
+    color: var(--grey-mid);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ─── COLORS ─── */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .color-chip {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    cursor: default;
+  }
+  .color-chip-swatch {
+    height: 80px;
+    transition: transform 0.2s ease;
+  }
+  .color-chip:hover .color-chip-swatch { transform: scale(1.03); }
+  .color-chip-info {
+    padding: 10px 12px;
+    background: var(--white);
+  }
+  .color-chip-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--black);
+    display: block;
+  }
+  .color-chip-hex {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--grey-mid);
+  }
+  .color-chip-role {
+    font-size: 10px;
+    color: var(--grey-light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    display: block;
+  }
+
+  .color-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .color-wide {
+    flex: 3;
+    min-height: 120px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+    box-shadow: var(--shadow-md);
+  }
+  .color-wide-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .color-sm {
+    flex: 1;
+    min-height: 120px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  .type-sample {
+    margin-bottom: 40px;
+    padding: 32px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0,0,0,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .type-sample::before {
+    content: attr(data-scale);
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--grey-light);
+    letter-spacing: 0.1em;
+  }
+  .type-meta {
+    margin-top: 12px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .type-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--grey-surface);
+    border-radius: var(--radius-pill);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--grey-mid);
+  }
+
+  /* ─── SPACING ─── */
+  .spacing-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+  }
+  .spacing-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+  }
+  .spacing-bar {
+    background: var(--red);
+    height: 24px;
+    border-radius: 3px;
+    opacity: 0.85;
+  }
+  .spacing-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--grey-mid);
+    min-width: 40px;
+  }
+  .spacing-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--black);
+    min-width: 80px;
+  }
+  .spacing-usage {
+    font-size: 12px;
+    color: var(--grey-mid);
+  }
+
+  /* ─── GRID ─── */
+  .grid-demo {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .grid-cols {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .grid-col {
+    background: rgba(227,0,27,0.10);
+    border: 1px solid rgba(227,0,27,0.25);
+    height: 40px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    color: var(--red-dark);
+  }
+  .grid-example {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .grid-block {
+    background: var(--grey-surface);
+    border-radius: var(--radius-sm);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-family: 'DM Mono', monospace;
+    color: var(--grey-mid);
+    font-weight: 500;
+  }
+  .col-span-3 { grid-column: span 3; }
+  .col-span-4 { grid-column: span 4; }
+  .col-span-6 { grid-column: span 6; }
+  .col-span-8 { grid-column: span 8; }
+  .col-span-12 { grid-column: span 12; }
+
+  /* ─── COMPONENTS ─── */
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .component-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0,0,0,0.07);
+    overflow: hidden;
+  }
+  .component-preview {
+    padding: 32px 24px;
+    background: var(--grey-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 120px;
+  }
+  .component-meta {
+    padding: 16px 20px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+  }
+  .component-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--black);
+  }
+  .component-desc {
+    font-size: 11px;
+    color: var(--grey-mid);
+    margin-top: 4px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    box-shadow: var(--shadow-red);
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--black);
+    color: var(--white);
+  }
+  .btn-secondary:hover { background: var(--charcoal); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--black);
+    border: 1.5px solid rgba(0,0,0,0.18);
+  }
+  .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+  .btn-sm {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+  .btn-lg {
+    padding: 16px 36px;
+    font-size: 16px;
+  }
+
+  /* FORM ELEMENTS */
+  .form-field {
+    width: 100%;
+    max-width: 260px;
+  }
+  .form-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey-dark);
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid rgba(0,0,0,0.14);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--black);
+    background: var(--white);
+    transition: border-color 0.18s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--red); }
+  .form-input.error { border-color: #E3001B; }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .badge-red { background: rgba(227,0,27,0.10); color: var(--red-dark); }
+  .badge-black { background: var(--black); color: var(--white); }
+  .badge-gold { background: rgba(201,168,76,0.15); color: #8B6914; }
+  .badge-green { background: rgba(46,125,50,0.10); color: var(--accent-green); }
+
+  /* TAG / CHIP */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    font-weight: 500;
+    border: 1.5px solid rgba(0,0,0,0.12);
+    color: var(--grey-dark);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: var(--white);
+  }
+  .tag:hover, .tag.selected {
+    border-color: var(--red);
+    color: var(--red);
+    background: rgba(227,0,27,0.04);
+  }
+
+  /* PRODUCT CARD */
+  .product-card-demo {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    width: 200px;
+  }
+  .product-img {
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+  }
+  .product-discount {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+  }
+  .product-body {
+    padding: 12px 14px 14px;
+  }
+  .product-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--black);
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .product-price-current {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .product-price-mrp {
+    font-size: 11px;
+    color: var(--grey-mid);
+    text-decoration: line-through;
+    margin-left: 6px;
+  }
+  .product-cta {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 9px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ALERT / TOAST */
+  .alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.5;
+    width: 100%;
+  }
+  .alert-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .alert-info { background: rgba(21,101,192,0.08); border-left: 3px solid var(--accent-blue); }
+  .alert-info .alert-icon { background: var(--accent-blue); color: white; }
+  .alert-success { background: rgba(46,125,50,0.08); border-left: 3px solid var(--accent-green); }
+  .alert-success .alert-icon { background: var(--accent-green); color: white; }
+  .alert-error { background: rgba(227,0,27,0.06); border-left: 3px solid var(--red); }
+  .alert-error .alert-icon { background: var(--red); color: white; }
+
+  /* PROGRESS / STEP */
+  .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: 100%;
+  }
+  .step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    position: relative;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    right: -50%;
+    height: 2px;
+    background: rgba(0,0,0,0.10);
+  }
+  .step:last-child::before { display: none; }
+  .step.done::before { background: var(--red); }
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.08);
+    color: var(--grey-mid);
+    position: relative;
+    z-index: 1;
+    transition: all 0.2s;
+  }
+  .step.done .step-num { background: var(--red); color: white; }
+  .step.active .step-num { background: var(--black); color: white; }
+  .step-label { font-size: 10px; color: var(--grey-mid); margin-top: 6px; font-weight: 500; text-align: center; }
+  .step.done .step-label, .step.active .step-label { color: var(--black); }
+
+  /* ─── ICONS / ILLUSTRATIONS ─── */
+  .icon-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 20px;
+    background: var(--white);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(0,0,0,0.07);
+    min-width: 80px;
+    cursor: default;
+    transition: box-shadow 0.2s;
+  }
+  .icon-item:hover { box-shadow: var(--shadow-md); }
+  .icon-item svg { color: var(--charcoal); }
+  .icon-item span { font-size: 10px; color: var(--grey-mid); text-align: center; }
+
+  /* ─── MOTION ─── */
+  .motion-demo {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .motion-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    border: 1px solid rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .motion-name { font-size: 13px; font-weight: 600; }
+  .motion-value { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--grey-mid); }
+  .motion-bar-container { height: 6px; background: var(--grey-surface); border-radius: 3px; overflow: hidden; }
+  .motion-bar { height: 100%; background: var(--red); border-radius: 3px; }
+  .motion-desc { font-size: 11px; color: var(--grey-mid); line-height: 1.5; }
+
+  /* ─── VOICE / TONE ─── */
+  .tone-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .tone-box {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.6;
+    position: relative;
+  }
+  .tone-do {
+    background: rgba(46,125,50,0.07);
+    border: 1.5px solid rgba(46,125,50,0.2);
+    color: var(--grey-dark);
+  }
+  .tone-dont {
+    background: rgba(227,0,27,0.05);
+    border: 1.5px solid rgba(227,0,27,0.15);
+    color: var(--grey-dark);
+  }
+  .tone-label {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .tone-do .tone-label { background: rgba(46,125,50,0.15); color: var(--accent-green); }
+  .tone-dont .tone-label { background: rgba(227,0,27,0.10); color: var(--red-dark); }
+
+  /* ─── ELEVATION ─── */
+  .elevation-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+  .elevation-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 100px;
+    transition: transform 0.2s;
+  }
+  .elevation-card:hover { transform: translateY(-4px); }
+  .elevation-level { font-size: 12px; font-weight: 700; color: var(--black); }
+  .elevation-value { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--grey-mid); text-align: center; }
+
+  /* ─── BORDER RADIUS ─── */
+  .radius-demo {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .radius-box {
+    width: 80px;
+    height: 80px;
+    background: var(--black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .radius-label-top { font-size: 10px; font-weight: 700; color: white; }
+  .radius-label-bottom { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--grey-light); }
+
+  /* SCROLLBAR */
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    section { padding: 48px 32px; }
+    .hero { padding: 56px 32px; }
+    .hero h1 { font-size: 36px; }
+    .hero::after { font-size: 80px; }
+    .tone-pair { grid-template-columns: 1fr; }
+  }
+
+  /* UTILITY */
+  .divider { height: 1px; background: rgba(0,0,0,0.07); margin: 32px 0; }
+  .mono { font-family: 'DM Mono', monospace; }
+  .text-muted { color: var(--grey-mid); }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-24 { margin-top: 24px; }
+  .mt-32 { margin-top: 32px; }
+
+  /* ANIMATE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * {
+    animation: fadeUp 0.5s ease both;
+  }
+  .hero .hero-label { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero p { animation-delay: 0.3s; }
+  .hero .hero-meta { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+<div class="guide-wrap">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand-mark">
+        <div class="red-bar"></div>
+        <div>
+          <div class="brand-text">Havells</div>
+          <div class="sub">Style Guide</div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Foundation</div>
+      <a class="nav-item active" href="#colors"><span class="dot"></span>Color System</a>
+      <a class="nav-item" href="#typography"><span class="dot"></span>Typography</a>
+      <a class="nav-item" href="#spacing"><span class="dot"></span>Spacing</a>
+      <a class="nav-item" href="#grid"><span class="dot"></span>Grid & Layout</a>
+      <a class="nav-item" href="#elevation"><span class="dot"></span>Elevation</a>
+      <a class="nav-item" href="#radius"><span class="dot"></span>Border Radius</a>
+
+      <div class="nav-section-label">Components</div>
+      <a class="nav-item" href="#buttons"><span class="dot"></span>Buttons</a>
+      <a class="nav-item" href="#forms"><span class="dot"></span>Form Elements</a>
+      <a class="nav-item" href="#badges"><span class="dot"></span>Badges & Tags</a>
+      <a class="nav-item" href="#cards"><span class="dot"></span>Cards</a>
+      <a class="nav-item" href="#feedback"><span class="dot"></span>Feedback</a>
+      <a class="nav-item" href="#navigation"><span class="dot"></span>Navigation</a>
+
+      <div class="nav-section-label">Patterns</div>
+      <a class="nav-item" href="#icons"><span class="dot"></span>Icons</a>
+      <a class="nav-item" href="#motion"><span class="dot"></span>Motion</a>
+      <a class="nav-item" href="#voice"><span class="dot"></span>Voice & Tone</a>
+    </div>
+    <div class="sidebar-footer">
+      v1.0 · March 2026
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-label">Product Design System</div>
+      <h1>Havells Design Language</h1>
+      <p>A unified foundation for designing digital products across Havells — from e-commerce to service apps. Built on confidence, clarity, and the Havells brand promise of quality.</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <label>Brand</label>
+          <span>Havells India Ltd.</span>
+        </div>
+        <div class="hero-meta-item">
+          <label>Category</label>
+          <span>Consumer Electronics & Electricals</span>
+        </div>
+        <div class="hero-meta-item">
+          <label>Maintained by</label>
+          <span>Product Design Team</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLORS -->
+    <section id="colors">
+      <div class="section-header">
+        <div>
+          <div class="section-label">01 — Foundation</div>
+          <div class="section-title">Color System</div>
+        </div>
+        <div class="section-note">WCAG 2.1 AA compliant</div>
+      </div>
+
+      <!-- Primary palette -->
+      <div class="color-row">
+        <div class="color-wide" style="background:#E3001B; color:white;">
+          <div>
+            <div class="color-wide-label" style="color:white;">Havells Red</div>
+            <div class="mono" style="font-size:12px; opacity:0.8;">#E3001B</div>
+          </div>
+        </div>
+        <div class="color-sm" style="background:#A80013; border-radius:8px;"></div>
+        <div class="color-sm" style="background:#FF3344; border-radius:8px;"></div>
+        <div class="color-sm" style="background:rgba(227,0,27,0.12); border-radius:8px; border:1px solid rgba(227,0,27,0.2);"></div>
+      </div>
+
+      <div class="color-grid">
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#0E0E0E;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Black</span>
+            <span class="color-chip-hex">#0E0E0E</span>
+            <span class="color-chip-role">Primary Text, Surfaces</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#1C1C1E;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Charcoal</span>
+            <span class="color-chip-hex">#1C1C1E</span>
+            <span class="color-chip-role">Secondary Surfaces</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#3A3A3C;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Grey Dark</span>
+            <span class="color-chip-hex">#3A3A3C</span>
+            <span class="color-chip-role">Secondary Text</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#636366;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Grey Mid</span>
+            <span class="color-chip-hex">#636366</span>
+            <span class="color-chip-role">Muted Text, Captions</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#AEAEB2;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Grey Light</span>
+            <span class="color-chip-hex">#AEAEB2</span>
+            <span class="color-chip-role">Placeholder, Disabled</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#F2F2F7; border:1px solid #e5e5ea;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Surface</span>
+            <span class="color-chip-hex">#F2F2F7</span>
+            <span class="color-chip-role">Backgrounds, Cards</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#C9A84C;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Gold</span>
+            <span class="color-chip-hex">#C9A84C</span>
+            <span class="color-chip-role">Premium, Stars, Rating</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#2E7D32;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Success Green</span>
+            <span class="color-chip-hex">#2E7D32</span>
+            <span class="color-chip-role">Success, In-stock</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#1565C0;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Info Blue</span>
+            <span class="color-chip-hex">#1565C0</span>
+            <span class="color-chip-role">Links, Information</span>
+          </div>
+        </div>
+        <div class="color-chip">
+          <div class="color-chip-swatch" style="background:#E65100;"></div>
+          <div class="color-chip-info">
+            <span class="color-chip-name">Warning Orange</span>
+            <span class="color-chip-hex">#E65100</span>
+            <span class="color-chip-role">Warnings, Low stock</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section id="typography">
+      <div class="section-header">
+        <div>
+          <div class="section-label">02 — Foundation</div>
+          <div class="section-title">Typography</div>
+        </div>
+        <div class="section-note">Playfair Display + DM Sans + DM Mono</div>
+      </div>
+
+      <div class="type-sample" data-scale="Display / H1">
+        <div style="font-family:'Playfair Display',serif; font-size:52px; font-weight:900; line-height:1.08; letter-spacing:-0.5px; color:var(--black);">
+          Inside Thinking
+        </div>
+        <div class="type-meta">
+          <span class="type-tag">Playfair Display 900</span>
+          <span class="type-tag">52px / 1.08</span>
+          <span class="type-tag">Hero Headlines</span>
+        </div>
+      </div>
+
+      <div class="type-sample" data-scale="H2">
+        <div style="font-family:'Playfair Display',serif; font-size:36px; font-weight:700; line-height:1.2; color:var(--black);">
+          Built for Every Home
+        </div>
+        <div class="type-meta">
+          <span class="type-tag">Playfair Display 700</span>
+          <span class="type-tag">36px / 1.2</span>
+          <span class="type-tag">Section Titles</span>
+        </div>
+      </div>
+
+      <div class="type-sample" data-scale="H3">
+        <div style="font-family:'Playfair Display',serif; font-size:24px; font-weight:700; line-height:1.3; color:var(--black);">
+          BLDC+ Ceiling Fan Technology
+        </div>
+        <div class="type-meta">
+          <span class="type-tag">Playfair Display 700</span>
+          <span class="type-tag">24px / 1.3</span>
+          <span class="type-tag">Product Titles, Card Headers</span>
+        </div>
+      </div>
+
+      <div class="type-sample" data-scale="Body Large">
+        <div style="font-family:'DM Sans',sans-serif; font-size:18px; font-weight:400; line-height:1.7; color:var(--grey-dark); max-width:560px;">
+          Havells products are engineered for the modern Indian home — smart, efficient, and built to last. From fans to full home solutions, everything connects seamlessly.
+        </div>
+        <div class="type-meta">
+          <span class="type-tag">DM Sans 400</span>
+          <span class="type-tag">18px / 1.7</span>
+          <span class="type-tag">Introductory copy, descriptions</span>
+        </div>
+      </div>
+
+      <div class="type-sample" data-scale="Body Regular">
+        <div style="font-family:'DM Sans',sans-serif; font-size:14px; font-weight:400; line-height:1.6; color:var(--grey-dark);">
+          The Epic Pro BLDC+ delivers 50% energy savings compared to conventional fans, operating at just 28W with a 5-star BEE rating. Comes with remote, 3 colour options, and a 2-year warranty.
+        </div>
+        <div class="type-meta">
+          <span class="type-tag">DM Sans 400</span>
+          <span class="type-tag">14px / 1.6</span>
+          <span class="type-tag">General body, product descriptions</span>
+        </div>
+      </div>
+
+      <div class="type-sample" data-scale="Label / Caption">
+        <div style="font-family:'DM Sans',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey-mid);">
+          CEILING FANS &nbsp;·&nbsp; BLDC+ SERIES &nbsp;·&nbsp; ENERGY STAR
+        </div>
+        <div class="type-meta">
+          <span class="type-tag">DM Sans 600</span>
+          <span class="type-tag">11px / uppercase</span>
+          <span class="type-tag">Category labels, eyebrows, metadata</span>
+        </div>
+      </div>
+
+      <div class="type-sample" data-scale="Mono / Code / Data">
+        <div style="font-family:'DM Mono',monospace; font-size:13px; color:var(--grey-dark);">
+          SKU: FHCE15SBRN48 &nbsp;&nbsp; ₹3,960.00 &nbsp;&nbsp; #E3001B &nbsp;&nbsp; border-radius: 4px
+        </div>
+        <div class="type-meta">
+          <span class="type-tag">DM Mono 400</span>
+          <span class="type-tag">13px</span>
+          <span class="type-tag">SKUs, prices, code, specs</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPACING -->
+    <section id="spacing">
+      <div class="section-header">
+        <div>
+          <div class="section-label">03 — Foundation</div>
+          <div class="section-title">Spacing Scale</div>
+        </div>
+        <div class="section-note">Base 4px · 8-point system</div>
+      </div>
+
+      <div class="spacing-row">
+        <div class="spacing-name">xs</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:4px;"></div>
+          <div class="spacing-value">4px</div>
+          <div class="spacing-usage">Icon gaps, fine-tuning</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-name">sm</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:8px;"></div>
+          <div class="spacing-value">8px</div>
+          <div class="spacing-usage">Inline gaps, tight groupings</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-name">md</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:16px;"></div>
+          <div class="spacing-value">16px</div>
+          <div class="spacing-usage">Component padding, row gaps</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-name">lg</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:24px;"></div>
+          <div class="spacing-value">24px</div>
+          <div class="spacing-usage">Card padding, section gaps</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-name">xl</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:40px;"></div>
+          <div class="spacing-value">40px</div>
+          <div class="spacing-usage">Page sections, large gaps</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-name">2xl</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:64px;"></div>
+          <div class="spacing-value">64px</div>
+          <div class="spacing-usage">Between major page sections</div>
+        </div>
+      </div>
+      <div class="spacing-row">
+        <div class="spacing-name">3xl</div>
+        <div class="spacing-bar-wrap">
+          <div class="spacing-bar" style="width:96px;"></div>
+          <div class="spacing-value">96px</div>
+          <div class="spacing-usage">Hero/landing page breathing room</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID -->
+    <section id="grid">
+      <div class="section-header">
+        <div>
+          <div class="section-label">04 — Foundation</div>
+          <div class="section-title">Grid & Layout</div>
+        </div>
+        <div class="section-note">12-column · 1280px max-width · 24px gutter</div>
+      </div>
+
+      <div class="grid-demo">
+        <div class="grid-cols">
+          <div class="grid-col">1</div><div class="grid-col">2</div>
+          <div class="grid-col">3</div><div class="grid-col">4</div>
+          <div class="grid-col">5</div><div class="grid-col">6</div>
+          <div class="grid-col">7</div><div class="grid-col">8</div>
+          <div class="grid-col">9</div><div class="grid-col">10</div>
+          <div class="grid-col">11</div><div class="grid-col">12</div>
+        </div>
+        <div style="font-size:11px; color:var(--grey-mid); font-family:'DM Mono',monospace; margin-bottom:20px;">12 equal columns · 8px gutter</div>
+
+        <div class="grid-example">
+          <div class="grid-block col-span-8" style="background:#fef3f4; color:var(--red-dark);">8 col — Hero / Featured</div>
+          <div class="grid-block col-span-4" style="background:#f5f5f5; color:var(--grey-dark);">4 col — Sidebar</div>
+
+          <div class="grid-block col-span-4" style="background:#f5f5f5;">4 col</div>
+          <div class="grid-block col-span-4" style="background:#f5f5f5;">4 col</div>
+          <div class="grid-block col-span-4" style="background:#f5f5f5;">4 col</div>
+
+          <div class="grid-block col-span-3" style="background:#f5f5f5;">3</div>
+          <div class="grid-block col-span-3" style="background:#f5f5f5;">3</div>
+          <div class="grid-block col-span-3" style="background:#f5f5f5;">3</div>
+          <div class="grid-block col-span-3" style="background:#f5f5f5;">3</div>
+
+          <div class="grid-block col-span-6" style="background:#f5f5f5;">6 col</div>
+          <div class="grid-block col-span-6" style="background:#f5f5f5;">6 col</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELEVATION -->
+    <section id="elevation">
+      <div class="section-header">
+        <div>
+          <div class="section-label">05 — Foundation</div>
+          <div class="section-title">Elevation & Shadows</div>
+        </div>
+      </div>
+      <div class="elevation-row">
+        <div class="elevation-card" style="box-shadow:none; border:1px solid rgba(0,0,0,0.10);">
+          <div class="elevation-level">Flat</div>
+          <div class="elevation-value">No shadow<br>Border only</div>
+          <span style="font-size:10px;color:var(--grey-mid);">Input fields, table rows</span>
+        </div>
+        <div class="elevation-card" style="box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <div class="elevation-level">Low</div>
+          <div class="elevation-value">0 1px 3px<br>rgba(0,0,0,.08)</div>
+          <span style="font-size:10px;color:var(--grey-mid);">Cards, chips</span>
+        </div>
+        <div class="elevation-card" style="box-shadow:0 4px 16px rgba(0,0,0,0.10);">
+          <div class="elevation-level">Mid</div>
+          <div class="elevation-value">0 4px 16px<br>rgba(0,0,0,.10)</div>
+          <span style="font-size:10px;color:var(--grey-mid);">Product cards, modals</span>
+        </div>
+        <div class="elevation-card" style="box-shadow:0 12px 40px rgba(0,0,0,0.14);">
+          <div class="elevation-level">High</div>
+          <div class="elevation-value">0 12px 40px<br>rgba(0,0,0,.14)</div>
+          <span style="font-size:10px;color:var(--grey-mid);">Dropdowns, drawers</span>
+        </div>
+        <div class="elevation-card" style="box-shadow:0 8px 32px rgba(227,0,27,0.22);">
+          <div class="elevation-level" style="color:var(--red);">Brand Red</div>
+          <div class="elevation-value">0 8px 32px<br>rgba(red,.22)</div>
+          <span style="font-size:10px;color:var(--grey-mid);">Primary CTA buttons</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BORDER RADIUS -->
+    <section id="radius">
+      <div class="section-header">
+        <div>
+          <div class="section-label">06 — Foundation</div>
+          <div class="section-title">Border Radius</div>
+        </div>
+      </div>
+      <div class="radius-demo">
+        <div class="radius-box" style="border-radius:4px;">
+          <span class="radius-label-top">SM</span>
+          <span class="radius-label-bottom">4px</span>
+        </div>
+        <div class="radius-box" style="border-radius:8px;">
+          <span class="radius-label-top">MD</span>
+          <span class="radius-label-bottom">8px</span>
+        </div>
+        <div class="radius-box" style="border-radius:16px;">
+          <span class="radius-label-top">LG</span>
+          <span class="radius-label-bottom">16px</span>
+        </div>
+        <div class="radius-box" style="border-radius:100px; width:100px; height:40px;">
+          <span class="radius-label-top">Pill</span>
+          <span class="radius-label-bottom">100px</span>
+        </div>
+        <div class="radius-box" style="border-radius:0;">
+          <span class="radius-label-top">None</span>
+          <span class="radius-label-bottom">0</span>
+        </div>
+      </div>
+      <div class="mt-16" style="font-size:13px;color:var(--grey-mid);">Use SM (4px) for inputs, buttons. MD (8px) for cards, tags. LG (16px) for panels, modals. Pill for badges, chips.</div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section id="buttons">
+      <div class="section-header">
+        <div>
+          <div class="section-label">07 — Components</div>
+          <div class="section-title">Buttons</div>
+        </div>
+      </div>
+
+      <div class="component-grid">
+        <div class="component-card">
+          <div class="component-preview">
+            <button class="btn btn-primary">Shop Now</button>
+            <button class="btn btn-primary btn-sm">Add to Cart</button>
+            <button class="btn btn-primary btn-lg">Buy Now</button>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Primary</div>
+            <div class="component-desc">Red fill · Main CTAs: Shop Now, Buy Now, Add to Cart</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview">
+            <button class="btn btn-secondary">View Details</button>
+            <button class="btn btn-secondary btn-sm">Compare</button>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Secondary</div>
+            <div class="component-desc">Black fill · Supporting actions</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview">
+            <button class="btn btn-ghost">Add to Wishlist</button>
+            <button class="btn btn-ghost btn-sm">Learn More</button>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Ghost / Outline</div>
+            <div class="component-desc">Transparent · Tertiary actions</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview">
+            <button class="btn btn-primary" disabled style="opacity:0.4;cursor:not-allowed;">Unavailable</button>
+            <button class="btn btn-ghost" disabled style="opacity:0.4;cursor:not-allowed;">Out of Stock</button>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Disabled</div>
+            <div class="component-desc">40% opacity · not-allowed cursor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMS -->
+    <section id="forms">
+      <div class="section-header">
+        <div>
+          <div class="section-label">08 — Components</div>
+          <div class="section-title">Form Elements</div>
+        </div>
+      </div>
+
+      <div class="component-grid">
+        <div class="component-card">
+          <div class="component-preview" style="flex-direction:column; align-items:flex-start; padding:24px;">
+            <div class="form-field">
+              <label class="form-label">Pincode</label>
+              <input class="form-input" type="text" placeholder="110001" />
+            </div>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Default Input</div>
+            <div class="component-desc">1.5px border · Turns red on focus</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview" style="flex-direction:column; align-items:flex-start; padding:24px;">
+            <div class="form-field">
+              <label class="form-label">Phone Number</label>
+              <input class="form-input" type="text" value="9711773333" style="border-color:var(--red);" />
+            </div>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Focused State</div>
+            <div class="component-desc">Red border highlights active field</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview" style="flex-direction:column; align-items:flex-start; padding:24px;">
+            <div class="form-field">
+              <label class="form-label">Email</label>
+              <input class="form-input error" type="text" value="invalid@" />
+              <div style="font-size:11px; color:var(--red); margin-top:5px;">Please enter a valid email address</div>
+            </div>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Error State</div>
+            <div class="component-desc">Red border + error message below</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview">
+            <div style="display:flex; gap:12px; align-items:center;">
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--red); width:16px; height:16px;" checked /> BLDC+
+              </label>
+              <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--red); width:16px; height:16px;" /> Smart
+              </label>
+            </div>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Checkbox / Radio</div>
+            <div class="component-desc">Red accent · Filter & preferences</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BADGES + TAGS -->
+    <section id="badges">
+      <div class="section-header">
+        <div>
+          <div class="section-label">09 — Components</div>
+          <div class="section-title">Badges & Tags</div>
+        </div>
+      </div>
+
+      <div class="component-grid">
+        <div class="component-card">
+          <div class="component-preview" style="gap:8px; flex-wrap:wrap;">
+            <span class="badge badge-red">39% OFF</span>
+            <span class="badge badge-red">New Launch</span>
+            <span class="badge badge-black">Best Seller</span>
+            <span class="badge badge-gold">⭐ Top Rated</span>
+            <span class="badge badge-green">In Stock</span>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Badges</div>
+            <div class="component-desc">Small pill labels for product status, offers, ratings</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview" style="flex-wrap:wrap; gap:8px;">
+            <button class="tag selected">Ceiling Fans</button>
+            <button class="tag">Table Fans</button>
+            <button class="tag">Pedestal Fans</button>
+            <button class="tag">Wall Fans</button>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Filter Tags / Chips</div>
+            <div class="component-desc">Red on selection · Category & filter chips</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section id="cards">
+      <div class="section-header">
+        <div>
+          <div class="section-label">10 — Components</div>
+          <div class="section-title">Cards</div>
+        </div>
+      </div>
+
+      <div class="component-grid">
+        <div class="component-card">
+          <div class="component-preview" style="background:white;">
+            <div class="product-card-demo">
+              <div class="product-img">
+                🌀
+                <div class="product-discount">39% OFF</div>
+              </div>
+              <div class="product-body">
+                <div class="product-name">Epic Pro BLDC+ Ceiling Fan</div>
+                <div>
+                  <span class="product-price-current">₹3,803</span>
+                  <span class="product-price-mrp">₹6,190</span>
+                </div>
+                <button class="product-cta">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Product Card</div>
+            <div class="component-desc">Image · Name · Price + MRP · Discount badge · CTA</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview" style="flex-direction:column; align-items:flex-start; padding:28px 24px; background:white;">
+            <div style="width:100%; padding:20px; background:var(--grey-surface); border-radius:var(--radius-md);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
+                <div>
+                  <div style="font-size:10px; letter-spacing:0.14em; text-transform:uppercase; color:var(--grey-mid); margin-bottom:4px;">Fans · Ceiling</div>
+                  <div style="font-size:15px; font-weight:700; color:var(--black);">Crista BLDC+</div>
+                </div>
+                <span class="badge badge-gold">4.7 ★</span>
+              </div>
+              <div style="font-size:12px; color:var(--grey-mid); line-height:1.5; margin-bottom:14px;">48" span · 5 speeds · Remote included · BEE 5-star rated</div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:18px; font-weight:700;">₹9,896</span>
+                <button class="btn btn-primary btn-sm">View</button>
+              </div>
+            </div>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">List / Detail Card</div>
+            <div class="component-desc">Category label · Rating · Specs · CTA</div>
+          </div>
+        </div>
+        <div class="component-card">
+          <div class="component-preview">
+            <div style="width:100%; padding:20px 0 4px; display:flex; gap:12px; overflow:hidden;">
+              <div style="flex:1; text-align:center; padding:16px 8px; background:var(--white); border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+                <div style="font-size:28px; margin-bottom:6px;">💡</div>
+                <div style="font-size:11px; font-weight:600; color:var(--black);">Lighting</div>
+              </div>
+              <div style="flex:1; text-align:center; padding:16px 8px; background:var(--white); border-radius:var(--radius-md); box-shadow:var(--shadow-sm); border:2px solid var(--red);">
+                <div style="font-size:28px; margin-bottom:6px;">🌀</div>
+                <div style="font-size:11px; font-weight:600; color:var(--red);">Fans</div>
+              </div>
+              <div style="flex:1; text-align:center; padding:16px 8px; background:var(--white); border-radius:var(--radius-md); box-shadow:var(--shadow-sm);">
+                <div style="font-size:28px; margin-bottom:6px;">🔌</div>
+                <div style="font-size:11px; font-weight:600; color:var(--black);">Switches</div>
+              </div>
+            </div>
+          </div>
+          <div class="component-meta">
+            <div class="component-name">Category Card</div>
+            <div class="component-desc">Icon + label · Navigational · Red border on active</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="feedback">
+      <div class="section-header">
+        <div>
+          <div class="section-label">11 — Components</div>
+          <div class="section-title">Feedback & Alerts</div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px; max-width:640px; margin-bottom:32px;">
+        <div class="alert alert-success">
+          <div class="alert-icon">✓</div>
+          <div><strong>Order placed successfully.</strong> Your Epic Pro BLDC+ Fan will be delivered by March 15.</div>
+        </div>
+        <div class="alert alert-info">
+          <div class="alert-icon">i</div>
+          <div><strong>Free installation available</strong> on this product. Schedule a slot after checkout.</div>
+        </div>
+        <div class="alert alert-error">
+          <div class="alert-icon">!</div>
+          <div><strong>Only 2 left in stock.</strong> Add to cart now to avoid missing out.</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="font-size:13px; font-weight:600; color:var(--black); margin-bottom:20px;">Step / Progress Indicator</div>
+      <div class="step-indicator" style="max-width:500px;">
+        <div class="step done">
+          <div class="step-num">✓</div>
+          <div class="step-label">Cart</div>
+        </div>
+        <div class="step done">
+          <div class="step-num">✓</div>
+          <div class="step-label">Address</div>
+        </div>
+        <div class="step active">
+          <div class="step-num">3</div>
+          <div class="step-label">Payment</div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-label">Confirm</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ICONS -->
+    <section id="icons">
+      <div class="section-header">
+        <div>
+          <div class="section-label">12 — Patterns</div>
+          <div class="section-title">Icons</div>
+        </div>
+        <div class="section-note">24×24 default · 2px stroke</div>
+      </div>
+
+      <p style="font-size:13px; color:var(--grey-mid); margin-bottom:24px; max-width:540px;">Havells icons use a consistent stroke weight of 2px at 24×24px. They use the charcoal (#3A3A3C) fill by default, and Havells Red when active or selected.</p>
+
+      <div class="icon-grid">
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </div>
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>
+          <span>Cart</span>
+        </div>
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          <span>Wishlist</span>
+        </div>
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search</span>
+        </div>
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Account</span>
+        </div>
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Location</span>
+        </div>
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          <span>Delivery</span>
+        </div>
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Energy</span>
+        </div>
+        <div class="icon-item">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+          <span>Warranty</span>
+        </div>
+        <div class="icon-item" style="border:1.5px solid var(--red);">
+          <svg width="24" height="24" fill="none" stroke="var(--red)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span style="color:var(--red);">Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOTION -->
+    <section id="motion">
+      <div class="section-header">
+        <div>
+          <div class="section-label">13 — Patterns</div>
+          <div class="section-title">Motion Tokens</div>
+        </div>
+      </div>
+
+      <div class="motion-demo">
+        <div class="motion-card">
+          <div class="motion-name">Instant</div>
+          <div class="motion-value">duration: 100ms · ease-out</div>
+          <div class="motion-bar-container"><div class="motion-bar" style="width:15%;"></div></div>
+          <div class="motion-desc">Checkbox toggle, radio select, immediate feedback states</div>
+        </div>
+        <div class="motion-card">
+          <div class="motion-name">Fast</div>
+          <div class="motion-value">duration: 180ms · ease-in-out</div>
+          <div class="motion-bar-container"><div class="motion-bar" style="width:30%;"></div></div>
+          <div class="motion-desc">Hover effects, button states, badge appearances</div>
+        </div>
+        <div class="motion-card">
+          <div class="motion-name">Standard</div>
+          <div class="motion-value">duration: 280ms · ease-out</div>
+          <div class="motion-bar-container"><div class="motion-bar" style="width:50%;"></div></div>
+          <div class="motion-desc">Card reveals, dropdown open, tab switching</div>
+        </div>
+        <div class="motion-card">
+          <div class="motion-name">Expressive</div>
+          <div class="motion-value">duration: 400ms · cubic-bezier(.34,1.56,.64,1)</div>
+          <div class="motion-bar-container"><div class="motion-bar" style="width:75%;"></div></div>
+          <div class="motion-desc">Product card entry, modal appearance, page hero</div>
+        </div>
+        <div class="motion-card">
+          <div class="motion-name">Slow</div>
+          <div class="motion-value">duration: 600ms · ease-in-out</div>
+          <div class="motion-bar-container"><div class="motion-bar" style="width:95%;"></div></div>
+          <div class="motion-desc">Banner carousels, background transitions</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOICE + TONE -->
+    <section id="voice">
+      <div class="section-header">
+        <div>
+          <div class="section-label">14 — Patterns</div>
+          <div class="section-title">Voice & Tone</div>
+        </div>
+      </div>
+
+      <p style="font-size:14px; color:var(--grey-dark); max-width:580px; margin-bottom:32px; line-height:1.7;">
+        Havells voice is <strong>confident and trustworthy</strong> — not salesy. Copy should feel like advice from a knowledgeable friend, not a pitch. Be specific, use numbers, and lead with benefit.
+      </p>
+
+      <div class="tone-pair">
+        <div class="tone-do">
+          <span class="tone-label">✓ Do</span>
+          <p>"Saves up to 50% energy. Just 28W, 5-star rated."</p>
+        </div>
+        <div class="tone-dont">
+          <span class="tone-label">✗ Don't</span>
+          <p>"Our amazing super-efficient fan has the best energy savings ever!"</p>
+        </div>
+      </div>
+      <div class="tone-pair">
+        <div class="tone-do">
+          <span class="tone-label">✓ Do</span>
+          <p>"Register your product for a 2-year warranty. Takes 2 minutes."</p>
+        </div>
+        <div class="tone-dont">
+          <span class="tone-label">✗ Don't</span>
+          <p>"Please kindly make sure to register your valued product to activate warranty."</p>
+        </div>
+      </div>
+      <div class="tone-pair">
+        <div class="tone-do">
+          <span class="tone-label">✓ Do</span>
+          <p>"Something went wrong. Please try again or call 080-4577-1313."</p>
+        </div>
+        <div class="tone-dont">
+          <span class="tone-label">✗ Don't</span>
+          <p>"Error 404: The requested resource could not be found on this server."</p>
+        </div>
+      </div>
+      <div class="tone-pair">
+        <div class="tone-do">
+          <span class="tone-label">✓ Do</span>
+          <p>"Only 3 left. Order today for delivery by Thursday."</p>
+        </div>
+        <div class="tone-dont">
+          <span class="tone-label">✗ Don't</span>
+          <p>"⚠️ HURRY! Stock running out FAST! Buy NOW before it's TOO LATE!!"</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:16px; margin-top:24px;">
+        <div style="padding:16px; background:var(--white); border-radius:var(--radius-md); border:1px solid rgba(0,0,0,0.07);">
+          <div style="font-size:16px; margin-bottom:8px;">🎯</div>
+          <div style="font-size:12px; font-weight:700; color:var(--black); margin-bottom:4px;">Specific</div>
+          <div style="font-size:11px; color:var(--grey-mid);">Use real numbers and measurable claims</div>
+        </div>
+        <div style="padding:16px; background:var(--white); border-radius:var(--radius-md); border:1px solid rgba(0,0,0,0.07);">
+          <div style="font-size:16px; margin-bottom:8px;">🤝</div>
+          <div style="font-size:12px; font-weight:700; color:var(--black); margin-bottom:4px;">Trustworthy</div>
+          <div style="font-size:11px; color:var(--grey-mid);">Back claims with certifications, ratings, reviews</div>
+        </div>
+        <div style="padding:16px; background:var(--white); border-radius:var(--radius-md); border:1px solid rgba(0,0,0,0.07);">
+          <div style="font-size:16px; margin-bottom:8px;">⚡</div>
+          <div style="font-size:12px; font-weight:700; color:var(--black); margin-bottom:4px;">Direct</div>
+          <div style="font-size:11px; color:var(--grey-mid);">Short sentences. Lead with the benefit, then the feature</div>
+        </div>
+        <div style="padding:16px; background:var(--white); border-radius:var(--radius-md); border:1px solid rgba(0,0,0,0.07);">
+          <div style="font-size:16px; margin-bottom:8px;">🌿</div>
+          <div style="font-size:12px; font-weight:700; color:var(--black); margin-bottom:4px;">Warm</div>
+          <div style="font-size:11px; color:var(--grey-mid);">Human, approachable — never cold or corporate</div>
+        </div>
+        <div style="padding:16px; background:var(--white); border-radius:var(--radius-md); border:1px solid rgba(0,0,0,0.07);">
+          <div style="font-size:16px; margin-bottom:8px;">🇮🇳</div>
+          <div style="font-size:12px; font-weight:700; color:var(--black); margin-bottom:4px;">Locally aware</div>
+          <div style="font-size:11px; color:var(--grey-mid);">Use ₹ notation, Indian context, local references</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id], .hero');
+  const navItems = document.querySelectorAll('.nav-item');
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navItems.forEach(item => {
+          item.classList.remove('active');
+          if (item.getAttribute('href') === '#' + id) {
+            item.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
